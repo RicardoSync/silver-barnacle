@@ -147,6 +147,67 @@ if (!isset($_SESSION['user_id'])) {
       </div>
     </div>
 
+    <!-- FILA 2.8: Monitor de Tráfico de Clientes -->
+    <div class="row mb-4">
+      <!-- Top 5 Mayor Consumo de Clientes -->
+      <div class="col-lg-7 col-12 mb-3 mb-lg-0">
+        <div class="card card-outline card-primary shadow-sm h-100">
+          <div class="card-header py-2 d-flex justify-content-between align-items-center">
+            <h3 class="card-title fs-6 fw-bold m-0">
+              <i class="bi bi-person-lines-fill text-primary me-2"></i>Top Consumo de Clientes (Últimas 24h)
+            </h3>
+            <button class="btn btn-xs btn-outline-primary" onclick="loadView('clientes_monitor')">
+              <i class="bi bi-box-arrow-up-right me-1"></i>Ver Todo
+            </button>
+          </div>
+          <div class="card-body p-3" id="dash-top-clientes-container">
+            <div class="text-center py-4 text-muted">
+              <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+              <span class="ms-2">Cargando consumo de clientes...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen Estadísticas de Monitoreo de Clientes -->
+      <div class="col-lg-5 col-12">
+        <div class="card card-outline card-info shadow-sm h-100">
+          <div class="card-header py-2 d-flex justify-content-between align-items-center">
+            <h3 class="card-title fs-6 fw-bold m-0">
+              <i class="bi bi-speedometer text-info me-2"></i>Métricas de Clientes Monitoreados
+            </h3>
+            <span class="badge text-bg-light border text-muted">Acumulado 24h</span>
+          </div>
+          <div class="card-body p-3 d-flex flex-column justify-content-between">
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <div class="p-2 border rounded bg-light text-center">
+                  <span class="text-muted small d-block">Clientes Monitoreados</span>
+                  <strong class="fs-4 text-dark" id="dash-stat-total-monitoreados">--</strong>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-2 border rounded bg-light text-center">
+                  <span class="text-muted small d-block">Tráfico Total Red (24h)</span>
+                  <strong class="fs-4 text-success font-monospace" id="dash-stat-trafico-total-24h">-- GB</strong>
+                </div>
+              </div>
+            </div>
+            <div class="p-2 border rounded bg-light mb-3">
+              <span class="text-muted small d-block mb-1"><i class="bi bi-trophy text-warning me-1"></i>Mayor Consumidor (24h)</span>
+              <div class="d-flex justify-content-between align-items-center">
+                <strong class="text-dark text-truncate" id="dash-stat-top-client-name">--</strong>
+                <span class="badge bg-primary font-monospace" id="dash-stat-top-client-vol">--</span>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-primary w-100" onclick="loadView('clientes_monitor')">
+              <i class="bi bi-graph-up-arrow me-1"></i> Abrir Monitor de Clientes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- FILA 3: Incidencias / Nodos Caídos (Sección c) & Servicios DNS/Web (Sección d) -->
     <div class="row mb-4">
       <!-- Incidencias o Nodos Caídos / Equipos -->

@@ -634,6 +634,9 @@ function loadDashboardData() {
 
                 // Cargar estado del widget de servicios web y DNS
                 loadDashboardServicesStatus();
+
+                // Cargar widget de monitoreo de clientes
+                loadDashboardClientesWidget();
             }
         }).catch(e => console.error("Error al cargar NOC:", e));
 }
@@ -970,4 +973,78 @@ function loadDashboardServicesStatus() {
             }
         })
         .catch(e => console.error("Error al cargar resumen de servicios en dashboard:", e));
+}
+
+function loadDashboardClientesWidget() {
+    const container = document.getElementById('dash-top-clientes-container');
+    if (!container) return;
+
+    fetch('controllers/ClienteMonitorController.php?action=top_consumo&horas=24')
+        .then(res => res.json())
+        .then(res => {
+            if (res.status === 'success' && res.data) {
+                const data = res.data;
+                const totalMonitoreados = res.total || data.length;
+
+                let totalSumMb = 0;
+                data.forEach(item => { totalSumMb += parseFloat(item.total_mb) || 0; });
+                const totalGbStr = (totalSumMb >= 1024) ? (totalSumMb / 1024).toFixed(2) + ' GB' : totalSumMb.toFixed(0) + ' MB';
+
+                const totalMonEl = document.getElementById('dash-stat-total-monitoreados');
+                const totalTrafEl = document.getElementById('dash-stat-trafico-total-24h');
+                const topNameEl = document.getElementById('dash-stat-top-client-name');
+                const topVolEl = document.getElementById('dash-stat-top-client-vol');
+
+                if (totalMonEl) totalMonEl.innerText = totalMonitoreados;
+                if (totalTrafEl) totalTrafEl.innerText = totalGbStr;
+
+                if (data.length > 0) {
+                    if (topNameEl) topNameEl.innerText = data[0].nombre_cliente;
+                    if (topVolEl) topVolEl.innerText = data[0].total_human;
+                } else {
+                    if (topNameEl) topNameEl.innerText = 'Sin registros';
+                    if (topVolEl) topVolEl.innerText = '0 MB';
+                }
+
+                if (data.length === 0) {
+                    container.innerHTML = '<div class="text-center py-4 text-muted small"><i class="bi bi-info-circle me-1"></i>No hay consumos registrados en las últimas 24 horas.</div>';
+                    return;
+                }
+
+                const maxMb = parseFloat(data[0].total_mb) || 1;
+                const top5 = data.slice(0, 5);
+                let html = '';
+
+                top5.forEach((item, idx) => {
+                    const pos = idx + 1;
+                    let badgeClass = 'bg-secondary text-white';
+                    if (pos === 1) badgeClass = 'bg-warning text-dark';
+                    if (pos === 2) badgeClass = 'bg-light text-dark border';
+                    if (pos === 3) badgeClass = 'bg-danger text-white';
+
+                    const pct = Math.min(100, Math.round((item.total_mb / maxMb) * 100));
+
+                    html += `
+                    <div class="mb-2 pb-2 border-bottom">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div class="d-flex align-items-center text-truncate me-2">
+                                <span class="badge ${badgeClass} rounded-circle me-2" style="width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:10px;">${pos}</span>
+                                <span class="fw-bold text-dark text-truncate small" style="max-width: 170px;" title="${item.nombre_cliente}">${item.nombre_cliente}</span>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-dark font-monospace">${item.total_human}</span>
+                                <small class="text-muted ms-1" style="font-size:11px;">(${item.max_rx_mbps} Mbps pico)</small>
+                            </div>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: ${pct}%;"></div>
+                        </div>
+                    </div>
+                    `;
+                });
+
+                container.innerHTML = html;
+            }
+        })
+        .catch(e => console.error("Error al cargar widget de clientes en dashboard:", e));
 }

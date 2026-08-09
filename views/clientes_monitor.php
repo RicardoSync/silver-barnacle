@@ -24,60 +24,28 @@ if (!isset($_SESSION['user_id'])) {
         </div>
     </div>
 
-    <!-- KPI Summary Cards -->
-    <div class="row g-3 mb-4" id="kpi-clientes-summary">
-        <div class="col-12 col-sm-6 col-xl-3">
+    <!-- Summary Graphs Header (En lugar de tarjetas de KPI tradicionales) -->
+    <div class="row g-3 mb-4" id="graficas-clientes-summary">
+        <div class="col-12 col-lg-7">
             <div class="card border-0 shadow-sm rounded-3 h-100 bg-white">
-                <div class="card-body d-flex align-items-center">
-                    <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3 text-primary fs-3">
-                        <i class="bi bi-people-fill"></i>
-                    </div>
-                    <div>
-                        <span class="text-muted small fw-semibold">Clientes Monitoreados</span>
-                        <h4 class="fw-bold mb-0 text-dark" id="kpi-total-clientes">0</h4>
-                    </div>
+                <div class="card-header bg-white py-2 d-flex justify-content-between align-items-center">
+                    <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-bar-chart-line-fill text-primary me-2"></i>Top 5 Mayor Consumo de Tráfico (24h)</h6>
+                    <span class="badge text-bg-light border text-muted">MB Transferidos</span>
+                </div>
+                <div class="card-body p-2">
+                    <div id="chart-top-clientes-summary" style="min-height: 180px;"></div>
                 </div>
             </div>
         </div>
 
-        <div class="col-12 col-sm-6 col-xl-3">
+        <div class="col-12 col-lg-5">
             <div class="card border-0 shadow-sm rounded-3 h-100 bg-white">
-                <div class="card-body d-flex align-items-center">
-                    <div class="rounded-circle bg-info bg-opacity-10 p-3 me-3 text-info fs-3">
-                        <i class="bi bi-diagram-2-fill"></i>
-                    </div>
-                    <div>
-                        <span class="text-muted small fw-semibold">Simple Queues (Estáticas)</span>
-                        <h4 class="fw-bold mb-0 text-dark" id="kpi-estaticos-clientes">0</h4>
-                    </div>
+                <div class="card-header bg-white py-2 d-flex justify-content-between align-items-center">
+                    <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-pie-chart-fill text-info me-2"></i>Distribución de Clientes Monitoreados</h6>
+                    <span class="badge text-bg-light border text-muted">Tipo de Conexión</span>
                 </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-3 h-100 bg-white">
-                <div class="card-body d-flex align-items-center">
-                    <div class="rounded-circle bg-warning bg-opacity-10 p-3 me-3 text-warning fs-3">
-                        <i class="bi bi-shield-lock-fill"></i>
-                    </div>
-                    <div>
-                        <span class="text-muted small fw-semibold">Usuarios PPPoE</span>
-                        <h4 class="fw-bold mb-0 text-dark" id="kpi-pppoe-clientes">0</h4>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-3 h-100 bg-white">
-                <div class="card-body d-flex align-items-center">
-                    <div class="rounded-circle bg-success bg-opacity-10 p-3 me-3 text-success fs-3">
-                        <i class="bi bi-arrow-down-up"></i>
-                    </div>
-                    <div>
-                        <span class="text-muted small fw-semibold">Mayor Consumidor (24h)</span>
-                        <h6 class="fw-bold mb-0 text-dark text-truncate" style="max-width: 150px;" id="kpi-top-consumer">--</h6>
-                    </div>
+                <div class="card-body p-2 d-flex align-items-center justify-content-center">
+                    <div id="chart-tipo-clientes-summary" style="min-height: 180px; width: 100%;"></div>
                 </div>
             </div>
         </div>
@@ -194,7 +162,7 @@ if (!isset($_SESSION['user_id'])) {
 
                     <div class="mb-3">
                         <label for="nombre_cliente" class="form-label fw-semibold">Nombre del Cliente <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="nombre_cliente" name="nombre_cliente" placeholder="Ej. Juan Pérez - Plan 20M" required>
+                        <input type="text" class="form-control" id="nombre_cliente" name="nombre_cliente" placeholder="Ej. Ricardo Escobedo - Plan 20M" required>
                     </div>
 
                     <div class="mb-3">

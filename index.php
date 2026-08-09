@@ -6,35 +6,19 @@ if (!isset($_SESSION['user_id'])) {
 }
 ?>
 <!doctype html>
-<html lang="es">
+<html lang="es" data-bs-theme="light">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <title>Elissa Monitor | Dashboard</title>
 
-    <!-- Theme Init (prevents flash of incorrect theme) -->
+    <!-- Theme Init (Forzado a tema Claro / White) -->
     <script>
       (() => {
         'use strict';
         const root = document.documentElement;
-        if (root.getAttribute('data-lte-color-mode') === 'off') return;
-
-        const STORAGE_KEY = 'lte-theme';
-        let stored = null;
-        try { stored = localStorage.getItem(STORAGE_KEY); } catch {}
-        const authored = root.getAttribute('data-bs-theme');
-        let resolved = 'light';
-        if (stored === 'dark' || stored === 'light') {
-          resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
-          resolved = authored;
-        } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
-          resolved = 'dark';
-        }
-        root.setAttribute('data-bs-theme', resolved);
-        root.style.colorScheme = resolved;
-        if (resolved !== authored) {
-          root.setAttribute('data-lte-theme-resolved', '');
-        }
+        root.setAttribute('data-bs-theme', 'light');
+        root.style.colorScheme = 'light';
+        try { localStorage.setItem('lte-theme', 'light'); } catch {}
       })();
     </script>
 

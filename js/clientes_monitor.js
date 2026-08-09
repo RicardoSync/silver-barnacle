@@ -85,6 +85,9 @@ function inicializarTablaClientes() {
     });
 }
 
+var chartTopClientesSummary = null;
+var chartTipoClientesSummary = null;
+
 function actualizarKpisClientes(data) {
     var total = data.length;
     var estaticos = 0;
@@ -98,9 +101,61 @@ function actualizarKpisClientes(data) {
         }
     });
 
-    $('#kpi-total-clientes').text(total);
-    $('#kpi-estaticos-clientes').text(estaticos);
-    $('#kpi-pppoe-clientes').text(pppoe);
+    renderizarGraficaTipoClientes(estaticos, pppoe);
+}
+
+function renderizarGraficaTipoClientes(estaticos, pppoe) {
+    var container = document.querySelector("#chart-tipo-clientes-summary");
+    if (!container) return;
+    container.innerHTML = "";
+
+    if (estaticos === 0 && pppoe === 0) {
+        container.innerHTML = '<div class="text-center py-4 text-muted small">No hay clientes registrados aún.</div>';
+        return;
+    }
+
+    var options = {
+        series: [estaticos, pppoe],
+        labels: ['Simple Queue (Estáticas)', 'PPPoE'],
+        chart: {
+            type: 'donut',
+            height: 180
+        },
+        colors: ['#0dcaf0', '#0d6efd'],
+        legend: {
+            position: 'right',
+            fontSize: '12px'
+        },
+        dataLabels: {
+            enabled: true,
+            formatter: function (val, opts) {
+                return opts.w.config.series[opts.seriesIndex];
+            }
+        },
+        plotOptions: {
+            pie: {
+                donut: {
+                    size: '60%',
+                    labels: {
+                        show: true,
+                        total: {
+                            show: true,
+                            label: 'Total',
+                            formatter: function (w) {
+                                return w.globals.seriesTotals.reduce((a, b) => a + b, 0);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+    if (chartTipoClientesSummary) {
+        chartTipoClientesSummary.destroy();
+    }
+    chartTipoClientesSummary = new ApexCharts(container, options);
+    chartTipoClientesSummary.render();
 }
 
 function toggleCamposTipoConexion() {
@@ -418,18 +473,92 @@ function cargarRankingConsumo() {
     });
 }
 
+function renderizarGraficaTopConsumoSummary(topData) {
+    var container = document.querySelector("#chart-top-clientes-summary");
+    if (!container) return;
+    container.innerHTML = "";
+
+    if (!topData || topData.length === 0) {
+        container.innerHTML = '<div class="text-center py-4 text-muted small">No hay tráfico registrado para el Top 5.</div>';
+        return;
+    }
+
+    var top5 = topData.slice(0, 5);
+    var names = [];
+    var valuesMB = [];
+
+    top5.forEach(function (c) {
+        names.push(c.nombre_cliente);
+        valuesMB.push(parseFloat(c.total_mb) || 0);
+    });
+
+    var options = {
+        series: [{
+            name: 'MB Transferidos',
+            data: valuesMB
+        }],
+        chart: {
+            type: 'bar',
+            height: 180,
+            toolbar: { show: false }
+        },
+        plotOptions: {
+            bar: {
+                borderRadius: 4,
+                horizontal: true,
+                barHeight: '55%'
+            }
+        },
+        colors: ['#0d6efd'],
+        dataLabels: {
+            enabled: true,
+            formatter: function (val) {
+                return val >= 1024 ? (val / 1024).toFixed(2) + ' GB' : val.toFixed(0) + ' MB';
+            },
+            style: { fontSize: '11px', colors: ['#fff'] }
+        },
+        xaxis: {
+            categories: names,
+            labels: {
+                formatter: function (val) {
+                    return val >= 1024 ? (val / 1024).toFixed(1) + ' GB' : val + ' MB';
+                }
+            }
+        },
+        yaxis: {
+            labels: {
+                maxWidth: 160
+            }
+        },
+        tooltip: {
+            y: {
+                formatter: function (val) {
+                    return val >= 1024 ? (val / 1024).toFixed(2) + ' GB' : val.toFixed(2) + ' MB';
+                }
+            }
+        }
+    };
+
+    if (chartTopClientesSummary) {
+        chartTopClientesSummary.destroy();
+    }
+    chartTopClientesSummary = new ApexCharts(container, options);
+    chartTopClientesSummary.render();
+}
+
 function renderizarTablaRanking(data) {
     var tbody = $('#tbodyRankingConsumo');
     tbody.empty();
 
     if (!data || data.length === 0) {
         tbody.append('<tr><td colspan="11" class="text-center py-4 text-muted"><i class="bi bi-info-circle me-1"></i>No hay registros de tráfico acumulado para este período. Por favor asegúrese de que el script cron esté ejecutándose.</td></tr>');
-        $('#kpi-top-consumer').text('Sin datos');
+        renderizarGraficaTopConsumoSummary([]);
         return;
     }
 
+    renderizarGraficaTopConsumoSummary(data);
+
     var maxTotalMb = parseFloat(data[0].total_mb) || 1;
-    $('#kpi-top-consumer').text(data[0].nombre_cliente);
 
     data.forEach(function (item, idx) {
         var pos = idx + 1;
