@@ -199,6 +199,12 @@ if (!isset($_SESSION['user_id'])) {
                   <p>Dashboard</p>
                 </a>
               </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link" data-view="clientes_monitor">
+                  <i class="nav-icon bi bi-person-lines-fill"></i>
+                  <p>Monitor Clientes</p>
+                </a>
+              </li>
 
               <li class="nav-header">INFRAESTRUCTURA</li>
               <li class="nav-item">
@@ -338,5 +344,6 @@ if (!isset($_SESSION['user_id'])) {
     <script src="js/traceroute.js?v=<?php echo time(); ?>"></script>
     <script src="js/ping_multi.js?v=<?php echo time(); ?>"></script>
     <script src="js/speedtest.js?v=<?php echo time(); ?>"></script>
+    <script src="js/clientes_monitor.js?v=<?php echo time(); ?>"></script>
   </body>
 </html>

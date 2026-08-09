@@ -9,7 +9,8 @@ try {
         'historico_pings_equipos' => 'fecha_registro',
         'historico_trafico' => 'fecha_registro',
         'historico_pings' => 'fecha_registro',
-        'historico_recursos' => 'fecha_registro'
+        'historico_recursos' => 'fecha_registro',
+        'historico_trafico_clientes' => 'fecha_registro'
     ];
     
     foreach ($tablas as $tabla => $campo_fecha) {

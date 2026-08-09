@@ -84,6 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof window.clearPingMultiIntervals === 'function') {
             window.clearPingMultiIntervals();
         }
+        if (typeof window.limpiarIntervalosMonitorCliente === 'function') {
+            window.limpiarIntervalosMonitorCliente();
+        }
 
         let viewPath = viewName;
         if (viewName === 'mikrotiks') viewPath = 'mikrotiks/lista';
@@ -191,6 +194,10 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (viewName === 'speedtest') {
             if (typeof initSpeedtestModule === 'function') {
                 initSpeedtestModule();
+            }
+        } else if (viewName === 'clientes_monitor') {
+            if (typeof initClientesMonitorModule === 'function') {
+                initClientesMonitorModule();
             }
         } else {
             // Initialize Default DataTables for other views

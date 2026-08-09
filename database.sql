@@ -251,5 +251,33 @@ INSERT IGNORE INTO plantillas_alerta (id, nombre, minutos, mensaje, estado) VALU
 (2, 'Alerta Intermedia (30 minutos)', 30, '*ALERTA CRÍTICA*\n\nEl nodo *%nombre%* (%tipo%) lleva más de %minutos% minutos CAÍDO. ¡Se requiere atención inmediata!', 1),
 (3, 'Alerta de Emergencia (2 horas)', 120, '*EMERGENCIA DE RED*\n\nEl nodo *%nombre%* (%tipo%) lleva fuera de línea por %minutos% minutos. Acción urgente requerida.', 1);
 
+-- 21. TABLA DE CLIENTES MONITOREADOS
+CREATE TABLE IF NOT EXISTS clientes_monitor (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_cliente VARCHAR(255) NOT NULL,
+    tipo_conexion ENUM('estatica', 'pppoe') DEFAULT 'estatica',
+    ip_cliente VARCHAR(45) NULL,
+    pppoe_usuario VARCHAR(100) NULL,
+    mikrotik_id INT NOT NULL,
+    estado TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (mikrotik_id) REFERENCES mikrotiks(id) ON DELETE CASCADE,
+    INDEX idx_mikrotik (mikrotik_id),
+    INDEX idx_estado (estado)
+) ENGINE=InnoDB;
+
+-- 22. TABLA HISTÓRICA DE TRÁFICO DE CLIENTES
+CREATE TABLE IF NOT EXISTS historico_trafico_clientes (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id INT NOT NULL,
+    rx_bits BIGINT NOT NULL DEFAULT 0,
+    tx_bits BIGINT NOT NULL DEFAULT 0,
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (cliente_id) REFERENCES clientes_monitor(id) ON DELETE CASCADE,
+    INDEX idx_cliente_fecha (cliente_id, fecha_registro)
+) ENGINE=InnoDB;
+
+
 
 
