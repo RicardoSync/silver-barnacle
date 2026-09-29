@@ -23,6 +23,7 @@
         "issues": "https://github.com/ColorlibHQ/AdminLTE/issues"
     },
     "require": {
-        "evilfreelancer/routeros-api-php": "^1.7"
+        "evilfreelancer/routeros-api-php": "^1.7",
+        "freedsx/snmp": "^0.5.3"
     }
 }

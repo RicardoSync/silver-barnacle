@@ -25,7 +25,7 @@ function loadEquipos() {
     }
     
     tableEquipos = $('#tablaEquipos').DataTable({
-        language: { url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json' },
+        language: { url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json' },
         ajax: {
             url: 'controllers/EquipoController.php?action=listar',
             type: 'GET'
@@ -49,6 +49,9 @@ function loadEquipos() {
                         </button>
                         <button class="btn btn-sm btn-outline-info shadow-sm me-1" onclick="abrirModalEstadisticasEquipo(${row.id}, '${escName}')" title="Historial de Estadísticas">
                             <i class="bi bi-graph-up"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-warning shadow-sm me-1" onclick="abrirMetricasEquipo(${row.id})" title="Métricas SNMP">
+                            <i class="bi bi-bar-chart-line"></i>
                         </button>
                         <button class="btn btn-sm btn-outline-primary shadow-sm me-1" onclick="editarEquipo(${row.id})" title="Editar">
                             <i class="bi bi-pencil"></i>
@@ -364,6 +367,10 @@ window.cargarEstadisticasPingEquipoActual = function() {
             });
         })
         .catch(err => console.error('Error al cargar historial de ping equipo:', err));
+};
+
+window.abrirMetricasEquipo = function(id) {
+    loadView('equipos/metricas', { id: id });
 };
 
 window.initEquiposModule = initEquiposModule;

@@ -1,8 +1,8 @@
 <?php
 class Conexion {
-    private $host = "172.40.0.196";
+    private $host = "localhost";
     private $port = 3306;
-    private $user = "mango";
+    private $user = "adminwisp";
     private $pass = "zerocuatro04";
     private $db = "elissa";
     private $conexion;

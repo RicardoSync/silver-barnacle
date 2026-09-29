@@ -109,5 +109,23 @@ class EquipoDAO {
             return [];
         }
     }
+
+    public function obtenerMetricas($id, $horas = 24) {
+        try {
+            $stmt = $this->conexion->prepare("
+                SELECT id_antena, fecha_hora, rssi_dbm, ccq_porcentaje, tx_rate_mbps, rx_rate_mbps
+                FROM antenas_metricas 
+                WHERE id_antena = :id 
+                  AND fecha_hora >= DATE_SUB(NOW(), INTERVAL :horas HOUR) 
+                ORDER BY fecha_hora ASC
+            ");
+            $stmt->bindParam(":id", $id, PDO::PARAM_INT);
+            $stmt->bindParam(":horas", $horas, PDO::PARAM_INT);
+            $stmt->execute();
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
 }
 ?>

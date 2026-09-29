@@ -22,7 +22,7 @@ function initMikrotikModule() {
             { "data": "acciones" }
         ],
         "language": {
-            "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json"
+            "url": "https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json"
         },
         "drawCallback": function(settings) {
             // Executed every time the table is drawn

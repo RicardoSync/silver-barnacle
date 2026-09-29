@@ -163,6 +163,21 @@ switch ($action) {
         }
         break;
 
+    case 'obtener_metricas':
+        $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+        $horas = isset($_GET['horas']) ? intval($_GET['horas']) : 24;
+        if ($id > 0) {
+            $data = $dao->obtenerMetricas($id, $horas);
+            if ($data !== false) {
+                echo json_encode(array("status" => "success", "data" => $data));
+            } else {
+                echo json_encode(array("status" => "error", "message" => "Error al obtener métricas"));
+            }
+        } else {
+            echo json_encode(array("status" => "error", "message" => "ID inválido"));
+        }
+        break;
+
     default:
         echo json_encode(array("status" => "error", "message" => "Acción no válida"));
         break;

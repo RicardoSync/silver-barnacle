@@ -281,3 +281,22 @@ CREATE TABLE IF NOT EXISTS historico_trafico_clientes (
 
 
 
+
+
+-- Historico de Metricas SNMP de Antenas CPE
+CREATE TABLE IF NOT EXISTS antenas_metricas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_antena INT NOT NULL,
+    fecha_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
+    rssi_dbm INT NULL,
+    ccq_porcentaje INT NULL,
+    tx_rate_mbps DECIMAL(8,2) NULL,
+    rx_rate_mbps DECIMAL(8,2) NULL,
+    eth0_in_bytes BIGINT UNSIGNED DEFAULT 0,
+    eth0_out_bytes BIGINT UNSIGNED DEFAULT 0,
+    ath0_in_bytes BIGINT UNSIGNED DEFAULT 0,
+    ath0_out_bytes BIGINT UNSIGNED DEFAULT 0,
+    uptime_segundos INT DEFAULT 0,
+    INDEX idx_fecha (fecha_hora),
+    FOREIGN KEY (id_antena) REFERENCES equipos(id) ON DELETE CASCADE
+);

@@ -78,7 +78,7 @@ function inicializarTablaClientes() {
             { data: 'acciones', className: 'text-end', orderable: false }
         ],
         language: {
-            url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
+            url: 'https:https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
         },
         responsive: true,
         order: [[0, 'desc']]

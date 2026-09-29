@@ -151,6 +151,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (typeof initEquiposDetallesModule === 'function') {
                 initEquiposDetallesModule();
             }
+        } else if (viewName === 'equipos/metricas') {
+            if (typeof initEquiposMetricasModule === 'function') {
+                initEquiposMetricasModule();
+            }
         } else if (viewName === 'whatsapp_config') {
             if (typeof initWhatsappConfigModule === 'function') {
                 initWhatsappConfigModule();
@@ -206,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             $('.datatable').DataTable({
                 language: {
-                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json',
+                    url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json',
                 }
             });
         }

@@ -93,7 +93,7 @@ function initDetallesDataTables(id) {
                 }
             }
         ],
-        "language": { "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json" }
+        "language": { "url": "https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json" }
     });
 
     // Tabla ARP
@@ -107,7 +107,7 @@ function initDetallesDataTables(id) {
             { "data": "mac-address", "defaultContent": "-" },
             { "data": "interface" }
         ],
-        "language": { "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json" }
+        "language": { "url": "https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json" }
     });
 
     // Tabla Neighbors
@@ -122,7 +122,7 @@ function initDetallesDataTables(id) {
             { "data": "mac-address", "defaultContent": "-" },
             { "data": "identity", "defaultContent": "-" }
         ],
-        "language": { "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json" }
+        "language": { "url": "https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json" }
     });
 
     // Tabla Logs
@@ -136,7 +136,7 @@ function initDetallesDataTables(id) {
             { "data": "topics", "defaultContent": "-" },
             { "data": "message", "defaultContent": "-" }
         ],
-        "language": { "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json" },
+        "language": { "url": "https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json" },
         "order": []
     });
 }

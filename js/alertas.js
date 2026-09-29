@@ -51,7 +51,7 @@ function initAlertasModule() {
     }
     
     tableAlertas = $('#tablaAlertas').DataTable({
-        language: { url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json' },
+        language: { url: 'https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json' },
         ajax: {
             url: 'controllers/NotificacionController.php?action=listar',
             type: 'GET'

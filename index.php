@@ -317,6 +317,7 @@ if (!isset($_SESSION['user_id'])) {
     <script src="js/alertas.js?v=<?php echo time(); ?>"></script>
     <script src="js/equipos.js?v=<?php echo time(); ?>"></script>
     <script src="js/equipos_detalles.js?v=<?php echo time(); ?>"></script>
+    <script src="js/equipos_metricas.js?v=<?php echo time(); ?>"></script>
     <script src="js/whatsapp_config.js?v=<?php echo time(); ?>"></script>
     <script src="js/contactos_alerta.js?v=<?php echo time(); ?>"></script>
     <script src="js/plantillas_alerta.js?v=<?php echo time(); ?>"></script>

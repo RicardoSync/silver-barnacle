@@ -63,16 +63,17 @@ function enviarNotificacionWhatsApp($conn, $telefono, $slug, $variables = [], $u
          $telefono = "521" . $numero;
     }
 
-    $chatId = $telefono . "@c.us"; 
-
-    // 5. ENVIAR A WAHA
+    // 5. ENVIAR A EVOLUTION API
     $payload = [
-        "chatId" => $chatId,
-        "text" => $mensajeFinal,
-        "session" => "default" 
+        "number" => $telefono,
+        "text" => $mensajeFinal
     ];
 
-    $ch = curl_init($wahaUrl);
+    $evoUrlBase = rtrim($wahaUrl, '/');
+    $evoInstance = $config['api_secret'];
+    $url = $evoUrlBase . "/" . $evoInstance;
+
+    $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_POST, 1);
     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -80,7 +81,7 @@ function enviarNotificacionWhatsApp($conn, $telefono, $slug, $variables = [], $u
     
     $headers = [
         'Content-Type: application/json',
-        'X-Api-Key: ' . $wahaApiKey
+        'apikey: ' . $wahaApiKey
     ];
     curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
@@ -90,9 +91,9 @@ function enviarNotificacionWhatsApp($conn, $telefono, $slug, $variables = [], $u
     curl_close($ch);
 
     if ($httpCode == 201 || $httpCode == 200) {
-        return ["success" => true, "msg" => "Enviado por WAHA"];
+        return ["success" => true, "msg" => "Enviado por Evolution API"];
     } else {
-        return ["success" => false, "error" => "Error WAHA ($httpCode): " . $respuesta . " " . $curlError];
+        return ["success" => false, "error" => "Error Evolution API ($httpCode): " . $respuesta . " " . $curlError];
     }
 }
 
@@ -123,16 +124,17 @@ function enviarNotificacionCustomWhatsApp($conn, $telefono, $mensaje) {
          $numero = substr($telefono, 2);
          $telefono = "521" . $numero;
     }
-    $chatId = $telefono . "@c.us"; 
-
-    // 3. ENVIAR A WAHA
+    // 3. ENVIAR A EVOLUTION API
     $payload = [
-        "chatId" => $chatId,
-        "text" => $mensaje,
-        "session" => "default" 
+        "number" => $telefono,
+        "text" => $mensaje
     ];
 
-    $ch = curl_init($wahaUrl);
+    $evoUrlBase = rtrim($wahaUrl, '/');
+    $evoInstance = $config['api_secret'];
+    $url = $evoUrlBase . "/" . $evoInstance;
+
+    $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_POST, 1);
     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -140,7 +142,7 @@ function enviarNotificacionCustomWhatsApp($conn, $telefono, $mensaje) {
     
     $headers = [
         'Content-Type: application/json',
-        'X-Api-Key: ' . $wahaApiKey
+        'apikey: ' . $wahaApiKey
     ];
     curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
@@ -150,9 +152,9 @@ function enviarNotificacionCustomWhatsApp($conn, $telefono, $mensaje) {
     curl_close($ch);
 
     if ($httpCode == 201 || $httpCode == 200) {
-        return ["success" => true, "msg" => "Enviado por WAHA"];
+        return ["success" => true, "msg" => "Enviado por Evolution API"];
     } else {
-        return ["success" => false, "error" => "Error WAHA ($httpCode): " . $respuesta . " " . $curlError];
+        return ["success" => false, "error" => "Error Evolution API ($httpCode): " . $respuesta . " " . $curlError];
     }
 }
 ?>
