@@ -635,31 +635,37 @@ function escanearMikrotikImportar() {
             $('#contenedor-resultados-import').show();
 
             importItemsDisponibles = [];
-            var items = res.queues || res.secrets || [];
+            var items = res.data || res.queues || res.secrets || [];
 
             if (res.success && items.length > 0) {
                 $('#import-count-msg').text(items.length + ' elemento(s) escaneado(s)');
                 var tbody = $('#tbodyImportar');
 
                 items.forEach(function (it, idx) {
-                    var name = it.name || it['.id'] || 'Item ' + idx;
-                    var target = it.target || it.address || it.remote_address || '--';
-                    var comment = it.comment || '--';
+                    var displayNombre = it.nombre || it.name || it['.id'] || 'Item ' + idx;
+                    var realTarget = it.ip || it.usuario || it.target || it.address || it.remote_address || '--';
+                    var displayComment = it.comentario || it.comment || '--';
+                    
+                    // Ajustar display para raw PPPoE (donde .name es el usuario y .comment es el nombre real)
+                    if (tipo === 'pppoe' && it.name && !it.usuario) {
+                        realTarget = it.name;
+                        displayNombre = it.comment || it.name;
+                    }
 
                     importItemsDisponibles.push({
                         idx: idx,
-                        name: name,
-                        target: target,
-                        comment: comment,
+                        name: displayNombre,
+                        target: realTarget,
+                        comment: displayComment,
                         tipo: tipo,
                         mikrotik_id: mkId
                     });
 
                     var tr = '<tr>' +
                         '<td><input class="form-check-input check-import-item" type="checkbox" data-idx="' + idx + '" onchange="actualizarEstadoBotonImport()"></td>' +
-                        '<td><strong>' + htmlspecialcharsJS(name) + '</strong></td>' +
-                        '<td><code>' + htmlspecialcharsJS(target) + '</code></td>' +
-                        '<td><small class="text-muted">' + htmlspecialcharsJS(comment) + '</small></td>' +
+                        '<td><strong>' + htmlspecialcharsJS(displayNombre) + '</strong></td>' +
+                        '<td><code>' + htmlspecialcharsJS(realTarget) + '</code></td>' +
+                        '<td><small class="text-muted">' + htmlspecialcharsJS(displayComment) + '</small></td>' +
                         '</tr>';
                     tbody.append(tr);
                 });
@@ -707,8 +713,8 @@ function ejecutarImportacionMasiva() {
             id: '',
             nombre_cliente: nombre,
             tipo_conexion: item.tipo,
-            ip_cliente: item.tipo === 'estatica' ? item.target.split('/')[0] : '',
-            pppoe_usuario: item.tipo === 'pppoe' ? item.name : '',
+            ip_cliente: item.tipo === 'estatica' ? String(item.target).split('/')[0] : '',
+            pppoe_usuario: item.tipo === 'pppoe' ? item.target : '',
             mikrotik_id: item.mikrotik_id,
             estado: 1
         };
@@ -718,7 +724,7 @@ function ejecutarImportacionMasiva() {
             type: 'POST',
             data: postData,
             dataType: 'json',
-            always: function () {
+            complete: function () {
                 procesados++;
                 if (procesados >= total) {
                     $('#btnEjecutarImport').prop('disabled', false).html('<i class="bi bi-check-circle me-1"></i>Importar Seleccionados');

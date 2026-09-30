@@ -300,3 +300,19 @@ CREATE TABLE IF NOT EXISTS antenas_metricas (
     INDEX idx_fecha (fecha_hora),
     FOREIGN KEY (id_antena) REFERENCES equipos(id) ON DELETE CASCADE
 );
+
+
+CREATE TABLE IF NOT EXISTS dish_metrics (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    state VARCHAR(50),
+    is_connected TINYINT(1),
+    uptime_seconds INT UNSIGNED,
+    ping_latency_ms FLOAT,
+    ping_drop_rate FLOAT,
+    downlink_mbps FLOAT,
+    uplink_mbps FLOAT,
+    snr FLOAT,
+    fraction_obstructed FLOAT,
+    INDEX idx_created_at (created_at)
+);
