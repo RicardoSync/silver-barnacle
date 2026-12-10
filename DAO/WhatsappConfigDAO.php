@@ -18,27 +18,20 @@ class WhatsappConfigDAO {
 
     public function actualizar(WhatsappConfigDTO $dto) {
         try {
+            // url_sistema / enlaces_publicos_activos no se tocan (no se usan con Evolution API)
             $stmt = $this->conexion->prepare("
                 UPDATE whatsapp_config 
                 SET waha_api_key = :waha_api_key, 
                     waha_url = :waha_url, 
-                    url_sistema = :url_sistema, 
                     api_secret = :api_secret, 
-                    enlaces_publicos_activos = :enlaces_publicos_activos 
+                    activo = :activo 
                 WHERE id = 1
             ");
-            
-            $apiKey = $dto->getWahaApiKey();
-            $url = $dto->getWahaUrl();
-            $urlSistema = $dto->getUrlSistema();
-            $apiSecret = $dto->getApiSecret();
-            $enlacesPublicos = $dto->getEnlacesPublicosActivos();
 
-            $stmt->bindParam(":waha_api_key", $apiKey);
-            $stmt->bindParam(":waha_url", $url);
-            $stmt->bindParam(":url_sistema", $urlSistema);
-            $stmt->bindParam(":api_secret", $apiSecret);
-            $stmt->bindParam(":enlaces_publicos_activos", $enlacesPublicos, PDO::PARAM_INT);
+            $stmt->bindValue(":waha_api_key", $dto->getWahaApiKey());
+            $stmt->bindValue(":waha_url", $dto->getWahaUrl());
+            $stmt->bindValue(":api_secret", $dto->getApiSecret());
+            $stmt->bindValue(":activo", (int)$dto->getActivo(), PDO::PARAM_INT);
 
             return $stmt->execute();
         } catch (PDOException $e) {

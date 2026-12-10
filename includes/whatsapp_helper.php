@@ -1,5 +1,38 @@
 <?php
 
+/*
+ * Evolution API — mapeo de columnas de whatsapp_config:
+ *   waha_url     => URL del servidor Evolution (ej. https://evo.midominio.com)
+ *   waha_api_key => API Key (header "apikey")
+ *   api_secret   => Nombre de la instancia
+ */
+
+// Devuelve la URL base del servidor Evolution. Acepta también valores antiguos
+// que incluyan el endpoint completo (ej. https://evo.com/message/sendText).
+function evolutionBaseUrl($url) {
+    $url = trim((string)$url);
+    $url = preg_replace('#/(message|instance|chat)/.*$#i', '', $url);
+    return rtrim($url, '/');
+}
+
+// Petición genérica a Evolution API. Devuelve [httpCode, bodyDecodificado, bodyCrudo, curlError]
+function evolutionRequest($baseUrl, $apiKey, $method, $path, $payload = null, $timeout = 10) {
+    $ch = curl_init(evolutionBaseUrl($baseUrl) . $path);
+    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $method);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json', 'apikey: ' . $apiKey]);
+    if ($payload !== null) {
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+    }
+    $raw = curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $err = curl_error($ch);
+    curl_close($ch);
+    return [$code, json_decode((string)$raw, true), $raw, $err];
+}
+
 // mejora 1 de septiembre 2025.
 function generarLinkReciboPublico($conn, $id_recibo) {
     // 1. Validar si los enlaces están activos globalmente
@@ -69,9 +102,7 @@ function enviarNotificacionWhatsApp($conn, $telefono, $slug, $variables = [], $u
         "text" => $mensajeFinal
     ];
 
-    $evoUrlBase = rtrim($wahaUrl, '/');
-    $evoInstance = $config['api_secret'];
-    $url = $evoUrlBase . "/" . $evoInstance;
+    $url = evolutionBaseUrl($wahaUrl) . "/message/sendText/" . rawurlencode(trim($config['api_secret']));
 
     $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_POST, 1);
@@ -130,9 +161,7 @@ function enviarNotificacionCustomWhatsApp($conn, $telefono, $mensaje) {
         "text" => $mensaje
     ];
 
-    $evoUrlBase = rtrim($wahaUrl, '/');
-    $evoInstance = $config['api_secret'];
-    $url = $evoUrlBase . "/" . $evoInstance;
+    $url = evolutionBaseUrl($wahaUrl) . "/message/sendText/" . rawurlencode(trim($config['api_secret']));
 
     $ch = curl_init($url);
     curl_setopt($ch, CURLOPT_POST, 1);
